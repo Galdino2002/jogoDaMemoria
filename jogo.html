@@ -1,68 +1,164 @@
-<!doctype html>
-<html lang="PT-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Game</title>
-  </head>
-  <body class="containerGame">
-    <header>
-      <h1 class="titleGame">jogo da memoria</h1>
-    </header>
-    <main>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Jogo da Memória</title>
+</head>
+
+<body>
+
+  <main class="containerGame">
+
+    <!-- TELA INICIAL -->
+    <section id="telaInicial" class="telaInicial">
+
+      <div class="caixaInicial">
+
+        <span class="subtitulo">
+          &lt;/&gt; Linguagens de Programação
+        </span>
+
+        <h1>Jogo da Memória</h1>
+
+        <p>
+          Encontre os 8 pares das linguagens
+          de programação mais conhecidas.
+        </p>
+
+        <button id="btnIniciar">
+          Iniciar
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- TELA DO JOGO -->
+    <section id="telaJogo" class="telaJogo" hidden>
+
+      <header>
+        <h1 class="titleGame">Jogo da Memória</h1>
+      </header>
+
       <div class="containerPrincipal">
-        <div class="containerPlayer1">
+
+        <div class="containerPlayer">
           <div class="player">P1</div>
 
           <div class="separar">
-            <div class="Nome">nome</div>
-            <div class="score">score</div>
+            <div class="nome">Jogador 1</div>
+            <div class="score" id="score1">0</div>
           </div>
         </div>
+
         <div class="timer">
-          <div class="time">tempo</div>
-          <div class="vezJogada">vez do player1</div>
-        </div>
-        <div class="containerPlayer2">
-          <div class="player">P2</div>
-          <div class="separar">
-            <div class="Nome">nome</div>
-            <div class="score">score</div>
+          <div class="time" id="tempo">00:00</div>
+          <div class="vezJogada" id="vezJogada">
+            Vez do jogador 1
           </div>
         </div>
+
+        <div class="containerPlayer">
+          <div class="player">P2</div>
+
+          <div class="separar">
+            <div class="nome">Jogador 2</div>
+            <div class="score" id="score2">0</div>
+          </div>
+        </div>
+
       </div>
 
       <section>
         <div id="container" class="container"></div>
       </section>
-    </main>
 
-    <script>
-      const colors = [
-        "azul",
-        "branco",
-        "verde",
-        "amarelo",
-        "lilas",
-        "roxo",
-        "rosa",
-        "laranja",
-        "azul",
-        "branco",
-        "verde",
-        "amarelo",
-        "lilas",
-        "roxo",
-        "rosa",
-        "laranja",
-      ];
-      const container = document.querySelector("#container");
-      for (let i = 0; i < colors.length; i++) {
+    </section>
+
+  </main>
+
+
+  <script>
+
+    // ELEMENTOS HTML
+
+    const telaInicial = document.querySelector("#telaInicial");
+    const telaJogo = document.querySelector("#telaJogo");
+    const btnIniciar = document.querySelector("#btnIniciar");
+    const container = document.querySelector("#container");
+
+
+    // LINGUAGENS DO JOGO
+
+    const linguagens = [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Java",
+      "C++",
+      "PHP",
+      "Ruby",
+      "C#",
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Java",
+      "C++",
+      "PHP",
+      "Ruby",
+      "C#"
+    ];
+
+
+    // INICIAR JOGO
+
+    btnIniciar.addEventListener("click", () => {
+
+      telaInicial.hidden = true;
+      telaJogo.hidden = false;
+
+      iniciarJogo();
+
+    });
+
+
+    // FUNÇÃO PARA INICIAR
+
+    function iniciarJogo() {
+
+      container.innerHTML = "";
+
+      const cartasEmbaralhadas = [...linguagens];
+
+      cartasEmbaralhadas.sort(() => Math.random() - 0.5);
+
+      cartasEmbaralhadas.forEach((linguagem) => {
+
         const novaDiv = document.createElement("div");
-        novaDiv.textContent = "game";
+
+        novaDiv.classList.add("carta");
+
+        novaDiv.textContent = "?";
+
+        novaDiv.dataset.linguagem = linguagem;
+
+        novaDiv.addEventListener("click", () => {
+
+          novaDiv.textContent = linguagem;
+
+        });
+
         container.appendChild(novaDiv);
-      }
-    </script>
-  </body>
+
+      });
+
+    }
+
+  </script>
+
+</body>
 </html>
