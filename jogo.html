@@ -1,10 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
   <title>Jogo da Memória</title>
 </head>
 
@@ -44,121 +47,98 @@
         <h1 class="titleGame">Jogo da Memória</h1>
       </header>
 
+      <!-- INFORMAÇÕES DOS JOGADORES -->
       <div class="containerPrincipal">
 
         <div class="containerPlayer">
+
           <div class="player">P1</div>
 
           <div class="separar">
             <div class="nome">Jogador 1</div>
             <div class="score" id="score1">0</div>
           </div>
+
         </div>
 
+
         <div class="timer">
+
           <div class="time" id="tempo">00:00</div>
+
           <div class="vezJogada" id="vezJogada">
             Vez do jogador 1
           </div>
+
         </div>
 
+
         <div class="containerPlayer">
+
           <div class="player">P2</div>
 
           <div class="separar">
             <div class="nome">Jogador 2</div>
             <div class="score" id="score2">0</div>
           </div>
+
         </div>
 
       </div>
 
+
+      <!-- CARTAS -->
       <section>
+
         <div id="container" class="container"></div>
+
       </section>
+
+    </section>
+
+
+    <!-- TELA FINAL -->
+    <section id="telaFinal" class="telaFinal" hidden>
+
+      <div class="caixaFinal">
+
+        <h1>Fim de Jogo!</h1>
+
+        <h2 id="resultado"></h2>
+
+        <p id="mensagemFinal"></p>
+
+        <div class="resultadoJogadores">
+
+          <div>
+            <span>Jogador 1</span>
+            <strong id="resultado1">0</strong>
+          </div>
+
+          <div>
+            <span>Jogador 2</span>
+            <strong id="resultado2">0</strong>
+          </div>
+
+        </div>
+
+        <p>
+          Tempo: <strong id="tempoFinal">00:00</strong>
+        </p>
+
+        <button id="btnReiniciar">
+          Jogar novamente
+        </button>
+
+      </div>
 
     </section>
 
   </main>
 
 
-  <script>
-
-    // ELEMENTOS HTML
-
-    const telaInicial = document.querySelector("#telaInicial");
-    const telaJogo = document.querySelector("#telaJogo");
-    const btnIniciar = document.querySelector("#btnIniciar");
-    const container = document.querySelector("#container");
-
-
-    // LINGUAGENS DO JOGO
-
-    const linguagens = [
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "Java",
-      "C++",
-      "PHP",
-      "Ruby",
-      "C#",
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "Java",
-      "C++",
-      "PHP",
-      "Ruby",
-      "C#"
-    ];
-
-
-    // INICIAR JOGO
-
-    btnIniciar.addEventListener("click", () => {
-
-      telaInicial.hidden = true;
-      telaJogo.hidden = false;
-
-      iniciarJogo();
-
-    });
-
-
-    // FUNÇÃO PARA INICIAR
-
-    function iniciarJogo() {
-
-      container.innerHTML = "";
-
-      const cartasEmbaralhadas = [...linguagens];
-
-      cartasEmbaralhadas.sort(() => Math.random() - 0.5);
-
-      cartasEmbaralhadas.forEach((linguagem) => {
-
-        const novaDiv = document.createElement("div");
-
-        novaDiv.classList.add("carta");
-
-        novaDiv.textContent = "?";
-
-        novaDiv.dataset.linguagem = linguagem;
-
-        novaDiv.addEventListener("click", () => {
-
-          novaDiv.textContent = linguagem;
-
-        });
-
-        container.appendChild(novaDiv);
-
-      });
-
-    }
-
-  </script>
+  <script src="script.js"></script>
 
 </body>
+
 </html>
