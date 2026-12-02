@@ -1,14 +1,15 @@
 
-// ELEMENTOS HTML
+// guarda referências aos elementos usados pela lógica do jogo
 
 const telaInicial = document.querySelector("#telaInicial");
 const telaJogo = document.querySelector("#telaJogo");
 const telaFinal = document.querySelector("#telaFinal");
 
 const btnIniciar = document.querySelector("#btnIniciar");
-const btnReiniciar = document.querySelector("#btnReiniciar");
+const btnJogarNovamente = document.querySelector("#btnJogarNovamente");
 
 const container = document.querySelector("#container");
+const historicoBody = document.querySelector("#historicoBody");
 
 const score1 = document.querySelector("#score1");
 const score2 = document.querySelector("#score2");
@@ -17,7 +18,7 @@ const tempo = document.querySelector("#tempo");
 const vezJogada = document.querySelector("#vezJogada");
 
 
-// LINGUAGENS DO JOGO
+// lista os oito pares que serão colocados no tabuleiro
 
 const linguagens = [
   "JavaScript",
@@ -39,7 +40,7 @@ const linguagens = [
 ];
 
 
-// VARIAVEIS DO JOGO
+// mantém o estado atual da partida, dos jogadores e do cronômetro
 
 let primeiraCarta = null;
 let segundaCarta = null;
@@ -55,25 +56,22 @@ let paresEncontrados = 0;
 
 let segundos = 0;
 let cronometro = null;
+let historico = [];
 
 
-// INICIAR JOGO
+// liga os botões de início e de nova partida à rotina de preparação
 
 btnIniciar.addEventListener("click", iniciarPartida);
 
-btnReiniciar.addEventListener("click", iniciarPartida);
+btnJogarNovamente.addEventListener("click", iniciarPartida);
 
 
+// mostra o tabuleiro, reinicia os dados da partida e inicia o cronômetro
 function iniciarPartida() {
-
-  // MOSTRAR TELA DO JOGO
 
   telaInicial.hidden = true;
   telaFinal.hidden = true;
   telaJogo.hidden = false;
-
-
-  // REINICIAR VARIAVEIS
 
   primeiraCarta = null;
   segundaCarta = null;
@@ -90,8 +88,6 @@ function iniciarPartida() {
   segundos = 0;
 
 
-  // ATUALIZAR INFORMAÇÕES
-
   score1.textContent = 0;
   score2.textContent = 0;
 
@@ -100,32 +96,27 @@ function iniciarPartida() {
   vezJogada.textContent = "Vez do jogador 1";
 
 
-  // PARAR CRONOMETRO ANTERIOR
-
   clearInterval(cronometro);
 
-
-  // EMBARALHAR CARTAS
-
   iniciarJogo();
-
-
-  // INICIAR CRONOMETRO
 
   cronometro = setInterval(atualizarTempo, 1000);
 
 }
 
 
-// EMBARALHAR E CRIAR CARTAS
-
+// embaralha os pares e cria as cartas clicáveis do tabuleiro
 function iniciarJogo() {
 
   container.innerHTML = "";
 
   const cartasEmbaralhadas = [...linguagens];
 
-  cartasEmbaralhadas.sort(() => Math.random() - 0.5);
+  for (let i = cartasEmbaralhadas.length - 1; i > 0; i--) {
+    const indiceAleatorio = Math.floor(Math.random() * (i + 1));
+    [cartasEmbaralhadas[i], cartasEmbaralhadas[indiceAleatorio]] =
+      [cartasEmbaralhadas[indiceAleatorio], cartasEmbaralhadas[i]];
+  }
 
 
   cartasEmbaralhadas.forEach((linguagem) => {
@@ -138,8 +129,6 @@ function iniciarJogo() {
 
     novaDiv.dataset.linguagem = linguagem;
 
-
-    // EVENTO DE CLIQUE
 
     novaDiv.addEventListener("click", () => {
 
@@ -155,23 +144,16 @@ function iniciarJogo() {
 }
 
 
-// REVELAR CARTA
-
+// valida o clique, revela a carta e inicia a comparação do par
 function revelarCarta(carta) {
-
-  // IMPEDIR CLIQUES INDEVIDOS
 
   if (bloquearCartas) {
     return;
   }
 
-  // IMPEDIR CLICAR NA MESMA CARTA
-
   if (carta === primeiraCarta) {
     return;
   }
-
-  // IMPEDIR CLICAR EM CARTA JÁ COMBINADA
 
   if (carta.classList.contains("combinada")) {
     return;
@@ -183,8 +165,6 @@ function revelarCarta(carta) {
   carta.classList.add("revelada");
 
 
-  // PRIMEIRA CARTA
-
   if (primeiraCarta === null) {
 
     primeiraCarta = carta;
@@ -194,29 +174,19 @@ function revelarCarta(carta) {
   }
 
 
-  // SEGUNDA CARTA
-
   segundaCarta = carta;
-
   bloquearCartas = true;
-
-
-  // COMPARAR CARTAS
 
   compararCartas();
 
 }
 
 
-// COMPARAR CARTAS
-
+// marca os pares encontrados, atualiza os pontos ou troca o turno
 function compararCartas() {
 
   const linguagem1 = primeiraCarta.dataset.linguagem;
   const linguagem2 = segundaCarta.dataset.linguagem;
-
-
-  // SE AS CARTAS FOREM IGUAIS
 
   if (linguagem1 === linguagem2) {
 
@@ -224,8 +194,6 @@ function compararCartas() {
     segundaCarta.classList.add("combinada");
 
     paresEncontrados++;
-
-    // ADICIONAR PONTO AO JOGADOR ATUAL
 
     if (jogadorAtual === 1) {
 
@@ -242,12 +210,7 @@ function compararCartas() {
     }
 
 
-    // LIMPAR CARTAS SELECIONADAS
-
     limparSelecao();
-
-
-    // VERIFICAR SE O JOGO TERMINOU
 
     if (paresEncontrados === 8) {
 
@@ -256,8 +219,6 @@ function compararCartas() {
     }
 
   } else {
-
-    // SE AS CARTAS FOREM DIFERENTES
 
     setTimeout(() => {
 
@@ -268,24 +229,18 @@ function compararCartas() {
       segundaCarta.classList.remove("revelada");
 
 
-      // TROCAR JOGADOR
-
       trocarJogador();
-
-
-      // LIBERAR CARTAS
 
       limparSelecao();
 
-    }, 1000);
+    }, 800);
 
   }
 
 }
 
 
-// LIMPAR CARTAS SELECIONADAS
-
+// limpa as cartas selecionadas e libera novos cliques
 function limparSelecao() {
 
   primeiraCarta = null;
@@ -296,8 +251,7 @@ function limparSelecao() {
 }
 
 
-// TROCAR JOGADOR
-
+// alterna entre os jogadores e atualiza o texto do turno
 function trocarJogador() {
 
   if (jogadorAtual === 1) {
@@ -315,8 +269,7 @@ function trocarJogador() {
 }
 
 
-// CRONOMETRO
-
+// incrementa o tempo e o exibe no formato de minutos e segundos
 function atualizarTempo() {
 
   segundos++;
@@ -337,59 +290,50 @@ function atualizarTempo() {
 }
 
 
-// FINALIZAR JOGO
-
+// para o cronômetro, registra o resultado e mostra o histórico
 function finalizarJogo() {
 
   clearInterval(cronometro);
 
+  const dataHora = new Date().toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 
-  // ESCONDER TELA DO JOGO
+  historico.push({
+    partida: `#${historico.length + 1}`,
+    placar: `${pontosJogador1} x ${pontosJogador2}`,
+    tempoTotal: tempo.textContent,
+    dataHora
+  });
 
-  telaJogo.hidden = true;
+  renderizarHistorico();
 
-  telaFinal.hidden = false;
-
-
-  // MOSTRAR PONTUAÇÃO
-
-  document.querySelector("#resultado1").textContent = pontosJogador1;
-
-  document.querySelector("#resultado2").textContent = pontosJogador2;
-
-
-  // MOSTRAR TEMPO FINAL
-
-  document.querySelector("#tempoFinal").textContent = tempo.textContent;
-
-
-  // VERIFICAR VENCEDOR
-
-  const resultado = document.querySelector("#resultado");
-  const mensagemFinal = document.querySelector("#mensagemFinal");
+  setTimeout(() => {
+    telaJogo.hidden = true;
+    telaFinal.hidden = false;
+  }, 600);
+}
 
 
-  if (pontosJogador1 > pontosJogador2) {
+// atualiza a tabela com todas as partidas da sessão
+function renderizarHistorico() {
 
-    resultado.textContent = "Jogador 1 venceu!";
+  historicoBody.innerHTML = "";
 
-    mensagemFinal.textContent =
-      "Parabéns! O jogador 1 encontrou mais pares.";
+  historico.forEach((partida) => {
+    const linha = document.createElement("tr");
 
-  } else if (pontosJogador2 > pontosJogador1) {
+    [partida.partida, partida.placar, partida.tempoTotal, partida.dataHora]
+      .forEach((valor) => {
+        const celula = document.createElement("td");
+        celula.textContent = valor;
+        linha.appendChild(celula);
+      });
 
-    resultado.textContent = "Jogador 2 venceu!";
-
-    mensagemFinal.textContent =
-      "Parabéns! O jogador 2 encontrou mais pares.";
-
-  } else {
-
-    resultado.textContent = "Empate!";
-
-    mensagemFinal.textContent =
-      "Os dois jogadores tiveram a mesma pontuação.";
-
-  }
-
+    historicoBody.appendChild(linha);
+  });
 }

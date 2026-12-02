@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #101827;
@@ -37,6 +41,10 @@ body {
   width: 100%;
   max-width: 450px;
   box-shadow: 0 5px 20px #00000040;
+}
+
+.caixaFinal {
+  max-width: 900px;
 }
 
 .subtitulo {
@@ -193,31 +201,44 @@ button:hover {
   transform: none;
 }
 
-/* TELA FINAL */
+/* HISTÓRICO */
 
-.caixaFinal h2 {
-  color: #38bdf8;
-  margin-bottom: 15px;
-}
-
-.resultadoJogadores {
-  display: flex;
-  justify-content: space-around;
-  background: #334155;
-  padding: 20px;
+.tabelaContainer {
+  width: 100%;
+  overflow-x: auto;
+  margin: 25px 0;
   border-radius: 10px;
-  margin-bottom: 20px;
 }
 
-.resultadoJogadores div {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.Historico {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  color: #e2e8f0;
+  text-align: left;
 }
 
-.resultadoJogadores strong {
-  font-size: 28px;
+.Historico th,
+.Historico td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #475569;
+}
+
+.Historico th {
+  background: #334155;
   color: #38bdf8;
+}
+
+.Historico tbody tr:nth-child(even) {
+  background: #263449;
+}
+
+.Historico tbody tr:hover {
+  background: #334155;
+}
+
+.btnJogarNovamente {
+  margin-top: 5px;
 }
 
 /* RESPONSIVIDADE */
@@ -251,6 +272,11 @@ button:hover {
   .caixaInicial,
   .caixaFinal {
     padding: 25px;
+  }
+
+  .Historico th,
+  .Historico td {
+    padding: 12px;
   }
 
 }

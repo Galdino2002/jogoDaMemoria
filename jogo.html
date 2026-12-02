@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -15,16 +14,14 @@
 
   <main class="containerGame">
 
-    <!-- TELA INICIAL -->
+    <!-- tela inicial com as instruções e o botão para começar -->
     <section id="telaInicial" class="telaInicial">
-
       <div class="caixaInicial">
-
         <span class="subtitulo">
           &lt;/&gt; Linguagens de Programação
         </span>
 
-        <h1>Jogo da Memória</h1>
+        <h1 class="titulo">Jogo da Memória</h1>
 
         <p>
           Encontre os 8 pares das linguagens
@@ -34,108 +31,74 @@
         <button id="btnIniciar">
           Iniciar
         </button>
-
       </div>
-
     </section>
 
-
-    <!-- TELA DO JOGO -->
+    <!-- área de jogo com placares, cronômetro e cartas -->
     <section id="telaJogo" class="telaJogo" hidden>
-
       <header>
         <h1 class="titleGame">Jogo da Memória</h1>
       </header>
 
-      <!-- INFORMAÇÕES DOS JOGADORES -->
       <div class="containerPrincipal">
-
         <div class="containerPlayer">
-
           <div class="player">P1</div>
 
           <div class="separar">
             <div class="nome">Jogador 1</div>
             <div class="score" id="score1">0</div>
           </div>
-
         </div>
 
-
         <div class="timer">
-
           <div class="time" id="tempo">00:00</div>
-
           <div class="vezJogada" id="vezJogada">
             Vez do jogador 1
           </div>
-
         </div>
 
-
         <div class="containerPlayer">
-
           <div class="player">P2</div>
 
           <div class="separar">
             <div class="nome">Jogador 2</div>
             <div class="score" id="score2">0</div>
           </div>
-
         </div>
-
       </div>
 
-
-      <!-- CARTAS -->
+      <!-- o javascript cria e coloca as cartas neste espaço -->
       <section>
-
         <div id="container" class="container"></div>
-
       </section>
-
     </section>
 
-
-    <!-- TELA FINAL -->
+    <!-- histórico das partidas concluídas -->
     <section id="telaFinal" class="telaFinal" hidden>
-
       <div class="caixaFinal">
+        <h1 class="titulo">Jogo da Memória</h1>
 
-        <h1>Fim de Jogo!</h1>
-
-        <h2 id="resultado"></h2>
-
-        <p id="mensagemFinal"></p>
-
-        <div class="resultadoJogadores">
-
-          <div>
-            <span>Jogador 1</span>
-            <strong id="resultado1">0</strong>
-          </div>
-
-          <div>
-            <span>Jogador 2</span>
-            <strong id="resultado2">0</strong>
-          </div>
-
+        <div class="tabelaContainer">
+          <table class="Historico">
+            <thead>
+              <tr>
+                <th scope="col">Partida</th>
+                <th scope="col">Placar</th>
+                <th scope="col">Tempo Total</th>
+                <th scope="col">Data/Hora</th>
+              </tr>
+            </thead>
+            <tbody id="historicoBody"></tbody>
+          </table>
         </div>
 
-        <p>
-          Tempo: <strong id="tempoFinal">00:00</strong>
-        </p>
-
-        <button id="btnReiniciar">
-          Jogar novamente
+        <button id="btnJogarNovamente" class="btnJogarNovamente">
+          Jogar Novamente
         </button>
-
       </div>
-
     </section>
 
   </main>
-
 
   <script src="script.js"></script>
 
