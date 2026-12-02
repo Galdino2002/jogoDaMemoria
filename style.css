@@ -110,6 +110,22 @@ button:hover {
   background: #1e293b;
   padding: 15px;
   border-radius: 10px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.containerPlayer.ativo {
+  border-color: #f97316;
+  box-shadow: 0 0 14px #f9731640;
+}
+
+.containerPlayer.ativo .player {
+  background: #c2410c;
+}
+
+.containerPlayer.ativo .nome,
+.containerPlayer.ativo .score {
+  color: #fdba74;
 }
 
 .player {

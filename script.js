@@ -14,6 +14,9 @@ const historicoBody = document.querySelector("#historicoBody");
 const score1 = document.querySelector("#score1");
 const score2 = document.querySelector("#score2");
 
+const painelJogador1 = document.querySelector("#jogador1");
+const painelJogador2 = document.querySelector("#jogador2");
+
 const tempo = document.querySelector("#tempo");
 const vezJogada = document.querySelector("#vezJogada");
 
@@ -79,6 +82,7 @@ function iniciarPartida() {
   bloquearCartas = false;
 
   jogadorAtual = 1;
+  atualizarDestaqueJogador();
 
   pontosJogador1 = 0;
   pontosJogador2 = 0;
@@ -251,7 +255,7 @@ function limparSelecao() {
 }
 
 
-// alterna entre os jogadores e atualiza o texto do turno
+// alterna o turno e destaca o painel do jogador atual
 function trocarJogador() {
 
   if (jogadorAtual === 1) {
@@ -265,6 +269,16 @@ function trocarJogador() {
   }
 
   vezJogada.textContent = "Vez do jogador " + jogadorAtual;
+  atualizarDestaqueJogador();
+
+}
+
+
+// aplica a cor de destaque somente ao painel de quem está jogando
+function atualizarDestaqueJogador() {
+
+  painelJogador1.classList.toggle("ativo", jogadorAtual === 1);
+  painelJogador2.classList.toggle("ativo", jogadorAtual === 2);
 
 }
 
